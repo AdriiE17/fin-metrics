@@ -1,8 +1,8 @@
 import csv
+from collections import defaultdict
 from datetime import date
 from pathlib import Path
 from typing import TextIO
-from collections import defaultdict
 
 from fin_metrics.utils.exceptions import ApplicationError, InvalidDataError
 
