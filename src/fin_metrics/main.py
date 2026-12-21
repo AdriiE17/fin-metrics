@@ -14,11 +14,12 @@ from fin_metrics.utils.exceptions import ApplicationError
 def parse_arguments() -> Path:
     parser = argparse.ArgumentParser(
         prog="fin-metrics",
-        description="Python CLI tool and library for quantitative financial risk and performance analysis."
+        description="Python CLI tool and library for quantitative financial risk and performance analysis.",
     )
     parser.add_argument("file", type=Path, help="Path to the csv file.")
     args = parser.parse_args()
     return args.file
+
 
 def main() -> None:
     console = Console()
@@ -27,6 +28,8 @@ def main() -> None:
         print_reports(csv_entries, console)
     except ApplicationError as err:
         console.print(f"[red]Error: {err}[/red]")
-        sys.exit(1) 
+        sys.exit(1)
+
+
 if __name__ == "__main__":
     main()

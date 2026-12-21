@@ -1,7 +1,7 @@
 [project]
 name = "fin-metrics"
-version = "0.2.0"
-description = "Add your description here"
+version = "1.0.0"
+description = "CLI tool and Python library for quantitative financial risk and return analysis of financial time series."
 readme = "README.md"
 authors = [
     { name = "Adrià Escandell", email = "adriaescandell7@gmail.com" }
