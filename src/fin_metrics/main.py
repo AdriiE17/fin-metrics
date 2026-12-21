@@ -4,13 +4,10 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
+from rich.console import Console
+
+from fin_metrics.cli import print_reports
 from fin_metrics.loader import load_csv
-from fin_metrics.metrics import (
-    annualized_volatility,
-    cumulative_return,
-    daily_return,
-    maximum_drawdown,
-)
 from fin_metrics.utils.exceptions import ApplicationError
 
 
@@ -24,15 +21,12 @@ def parse_arguments() -> Path:
     return args.file
 
 def main() -> None:
+    console = Console()
     try:
-        ticker: str = input("Ticker: ")
         csv_entries: defaultdict[str, dict[date, float]] = load_csv(parse_arguments())
-        print(daily_return(csv_entries, ticker, date.fromisoformat("2026-12-17")))
-        print(cumulative_return(csv_entries, ticker))
-        print(annualized_volatility(csv_entries, ticker))
-        print(maximum_drawdown(csv_entries, ticker))
+        print_reports(csv_entries, console)
     except ApplicationError as err:
-        print(f"Error: {err}")
+        console.print(f"[red]Error: {err}[/red]")
         sys.exit(1) 
 if __name__ == "__main__":
     main()
