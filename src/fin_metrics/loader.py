@@ -1,13 +1,13 @@
 import csv
+from collections import defaultdict
 from datetime import date
 from pathlib import Path
 from typing import TextIO
 
 from fin_metrics.utils.exceptions import ApplicationError, InvalidDataError
-from fin_metrics.utils.price_record import PriceRecord
 
 
-def load_csv(path_file: Path) -> list[PriceRecord]:
+def load_csv(path_file: Path) -> defaultdict[str, dict[date, float]]:
     if not (path_file.is_file() and path_file.suffix.lower() == ".csv"):
         raise ApplicationError("File does not exist or is not a .csv file.")
     try:
@@ -22,23 +22,25 @@ def load_csv(path_file: Path) -> list[PriceRecord]:
     return csv_entries
 
 
-def process_csv(f: TextIO) -> list[PriceRecord]:
+def process_csv(f: TextIO) -> defaultdict[str, dict[date, float]]:
     read_file = csv.reader(f, delimiter=",")
     if next(read_file, None) != ["date", "ticker", "close_price"]:
         raise InvalidDataError("invalid data. Columns do not correspond to date, ticker and close_price.")
-    csv_entries = []
+    csv_entries: defaultdict[str, dict[date, float]] = defaultdict(dict)
     for entries in read_file:
         if len(entries) != 3:
             raise InvalidDataError(f"invalid data. Line {read_file.line_num}: there must be exactly three columns")
         try:
-            date_field = date.fromisoformat(entries[0])
-            close_price_field = float(entries[2])
+            date_field: date = date.fromisoformat(entries[0])
+            close_price_field: float = float(entries[2])
         except (ValueError, TypeError):
             raise InvalidDataError(f"invalid format. Line {read_file.line_num}: it must be YYYY-MM-DD,TICKER,x.x")
         if close_price_field <= 0:
             raise InvalidDataError(f"invalid data. Line {read_file.line_num}: price must be positive.")
-        ticker_field = entries[1].upper()
-        csv_entries.append(PriceRecord(date_field, ticker_field, close_price_field))
+        ticker_field: str = entries[1].upper()
+        if ticker_field in csv_entries and date_field in csv_entries[ticker_field]:
+            raise InvalidDataError(f"invalid data. Line {read_file.line_num}: date was already read.")
+        csv_entries[ticker_field][date_field] = close_price_field
     if not csv_entries:
         raise InvalidDataError("invalid data. There should be at least one entry.")
     return csv_entries
