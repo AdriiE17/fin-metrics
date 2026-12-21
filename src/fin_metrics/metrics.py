@@ -13,10 +13,10 @@ class MetricsReport:
     maximum_drawdown: float
 
 
-def generate_report(data: dict[str, dict[date, float]], ticker: str, day: date | None = None) -> MetricsReport:
+def generate_report(data: dict[str, dict[date, float]], ticker: str) -> MetricsReport:
     return MetricsReport(
             ticker,
-            daily_return(data, ticker, day),
+            daily_return(data, ticker),
             cumulative_return(data, ticker),
             annualized_volatility(data, ticker),
             maximum_drawdown(data, ticker)

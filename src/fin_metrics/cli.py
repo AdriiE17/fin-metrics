@@ -9,7 +9,7 @@ from fin_metrics.metrics import MetricsReport, generate_report
 
 def print_reports(data: dict[str, dict[date, float]], console: Console) -> None:
     table = Table(
-            title="Data Report",
+            title="Metrics Report",
             box=box.ROUNDED,
             header_style="bold cyan",
             style="dim"
@@ -23,8 +23,8 @@ def print_reports(data: dict[str, dict[date, float]], console: Console) -> None:
 
     for ticker in data:
         report: MetricsReport = generate_report(data, ticker)
-        day_return_color = "green" if report.last_day_return >= 0 else "red"
-        cumulative_return_color = "green" if report.cumulative_return >= 0 else "red"
+        day_return_color: str = "green" if report.last_day_return >= 0 else "red"
+        cumulative_return_color: str = "green" if report.cumulative_return >= 0 else "red"
         table.add_row(
                 report.ticker,
                 f"[{day_return_color}]{report.last_day_return*100:.2f}%[/{day_return_color}]",
