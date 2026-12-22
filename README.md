@@ -22,7 +22,7 @@ uv add git+https://github.com/AdriiE17/fin-metrics.git
 
 ## Usage
 You first need a CSV file containing exactly three fields: `date,ticker,close_price`. Here is an example of a valid file
-```CSV
+```csv
 date,ticker,close_price
 2026-12-19,TCK1,170.11
 2026-12-20,TCK1,172.76
@@ -64,9 +64,10 @@ close price for yesterday was 100 and today is 110, daily return
 is +10% (as 10% of 100 is 10 and 100 + 10 = 110).
 
 The formula for calculating the daily return is
-$$
+```math
 r_{t} = \frac{P_{t} - P_{t-1}}{P_{t-1}}
-$$
+```
+
 where $t$ is a day and $P_{t}$ is the close price for that day.
 
 ### Cumulative Return
@@ -78,9 +79,10 @@ and it doesn't matter what happened in between (maybe at some point
 the close price reached 700, but in the end it went down to 110).
 
 The formula for calculating the cumulative return is
-$$
+```math
 R_{t} = \frac{P_{t} - P_{0}}{P_{0}}
-$$
+```
+
 where $t$ is a day and $P_{t}$ is the close price for that day.
 
 ### Annualized Volatility
@@ -92,32 +94,33 @@ A high value indicates strong fluctuations (either upwards or
 downwards) and a low value indicates more stability.
 
 It is obtained doing
-$$
+```math
 \sigma_{yearly} = \sigma_{daily} \sqrt{252}
-$$
+```
+
 where
-$$
+```math
 \sigma_{daily} = \sqrt{\frac{1}{n - 1} \sum_{t = 1}^{n}{(r_{t} - \overline{r})^2}}
-$$
+```
 
 ### Maximum Drawdown
 The maximum drawdown measures the largest percentage drop in the
 close price from a peak to a subsequent trough.
 
 For obtaining the maximum drawdown we first find, for each day $t$
-$$
+```math
 Peak_{t} = \max_{0 \leq i \leq t}(P_{i}) \quad \forall t
-$$
+```
 
 then calculate all drawdowns (percentage falls):
-$$
+```math
 DD_{t} = \frac{P_{t} - Peak_{t}}{Peak_{t}} \quad \forall t
-$$
+```
 
 and finally the maximum drawdown is
-$$
+```math
 MDD = \min_{0 \leq t \leq n}(DD_{t})
-$$
+```
 
 Notice we are using the convention that $MDD \leq 0$.
 
@@ -137,3 +140,4 @@ And for tests run
 uv run pytest
 ```
 which will run all unit tests in `/tests`.
+
