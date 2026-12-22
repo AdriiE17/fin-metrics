@@ -1,3 +1,5 @@
+"""Unit tests for financial calculation functions."""
+
 from collections import defaultdict
 from datetime import date
 

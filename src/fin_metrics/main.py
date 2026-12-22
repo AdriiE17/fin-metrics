@@ -1,3 +1,5 @@
+"""CLI entry point for the fin-metrics application."""
+
 import argparse
 import sys
 from collections import defaultdict
@@ -12,6 +14,7 @@ from fin_metrics.utils.exceptions import ApplicationError
 
 
 def parse_arguments() -> Path:
+    """Parse CLI arguments and return the CSV file path."""
     parser = argparse.ArgumentParser(
         prog="fin-metrics",
         description="Python CLI tool and library for quantitative financial risk and performance analysis.",
@@ -22,6 +25,7 @@ def parse_arguments() -> Path:
 
 
 def main() -> None:
+    """Execute the fin-metrics CLI workflow."""
     console = Console()
     try:
         csv_entries: defaultdict[str, dict[date, float]] = load_csv(parse_arguments())
