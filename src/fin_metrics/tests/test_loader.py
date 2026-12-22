@@ -1,3 +1,5 @@
+"""Unit tests for checking the input is a valid CSV file."""
+
 from collections import defaultdict
 from datetime import date
 from pathlib import Path

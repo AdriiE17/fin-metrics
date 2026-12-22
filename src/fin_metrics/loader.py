@@ -1,3 +1,5 @@
+"""Read and validate a CSV file containing historical asset prices."""
+
 import csv
 from collections import defaultdict
 from datetime import date
@@ -8,6 +10,23 @@ from fin_metrics.utils.exceptions import ApplicationError, InvalidDataError
 
 
 def load_csv(path_file: Path) -> defaultdict[str, dict[date, float]]:
+    """Reads a CSV file containing three columns (date, ticker, close_price)
+    and generates an object representing the read data.
+
+    Args:
+        path_file (Path): the path to the CSV file.
+
+    Returns:
+        A defaultdict containing CSV file data.
+
+    Raises:
+        ApplicationError: if the file does not exists, is has not CSV extension,
+        file is corrupt or the user doesn't have the right permissions.
+        InvalidDataError: if the files does not have exactly the three columns
+        date, ticker, close_price, or there is not any entry or the file is
+        empty or there is an entry with invalid format (date not of the iso format,
+        non-positive close price or repeated date for the same ticker).
+    """
     if not (path_file.is_file() and path_file.suffix.lower() == ".csv"):
         raise ApplicationError("File does not exist or is not a .csv file.")
     try:
@@ -24,8 +43,23 @@ def load_csv(path_file: Path) -> defaultdict[str, dict[date, float]]:
     return csv_entries
 
 
-def process_csv(f: TextIO) -> defaultdict[str, dict[date, float]]:
-    read_file = csv.reader(f, delimiter=",")
+def process_csv(file: TextIO) -> defaultdict[str, dict[date, float]]:
+    """Processes a CSV file containing three columns (date, ticker, close_price)
+    and generates an object representing the read data.
+
+    Args:
+        file (TextIO): the CSV file.
+
+    Returns:
+        A defaultdict containing CSV file data.
+
+    Raises:
+        InvalidDataError: if the files does not have exactly the three columns
+        date, ticker, close_price, or there is not any entry or the file is
+        empty or there is an entry with invalid format (date not of the iso format,
+        non-positive close price or repeated date for the same ticker).
+    """
+    read_file = csv.reader(file, delimiter=",")
     if next(read_file, None) != ["date", "ticker", "close_price"]:
         raise InvalidDataError(
             "invalid data. Columns do not correspond to date, ticker and close_price."

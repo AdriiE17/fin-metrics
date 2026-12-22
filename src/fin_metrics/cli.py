@@ -1,3 +1,5 @@
+"""Prints a table on CLI containing all reports for a data set."""
+
 from datetime import date
 
 from rich import box
@@ -8,6 +10,17 @@ from fin_metrics.metrics import MetricsReport, generate_report
 
 
 def print_reports(data: dict[str, dict[date, float]], console: Console) -> None:
+    """Prints a table on CLI containing the reports for each ticker on
+    a data set.
+
+    Args:
+        data (dict[str, dict[date, float]])): the data set containing
+        all data for each ticker, and its close prices for a set of
+        dates.
+
+        console (Console): object from rich library used to print the
+        table.
+    """
     table = Table(
         title="Metrics Report", box=box.ROUNDED, header_style="bold cyan", style="dim"
     )
