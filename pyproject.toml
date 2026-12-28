@@ -1,6 +1,6 @@
 [project]
 name = "fin-metrics"
-version = "1.0.0"
+version = "1.0.2"
 description = "CLI tool and Python library for quantitative financial risk and return analysis of financial time series."
 readme = "README.md"
 authors = [
